@@ -80,7 +80,7 @@ class Plugin {
 
 
 Subclasses must be _top-level_ (not an inner class), _public_, and have a public _no-argument constructor_ (also known as a _default constructor_)
-in order to be loaded.
+in order to be loaded. Note that a constructor can be omitted entirely, and often should be, since most plugin setup code should be in `onLoad`
 
 For example, this is a properly defined subclass:
 
@@ -88,7 +88,6 @@ For example, this is a properly defined subclass:
 public class MyPlugin extends Plugin {
 
   public MyPlugin() {
-    super(...);
   }
 
 }
@@ -100,7 +99,6 @@ And this is not:
 public class MyPlugin extends Plugin {
 
   public MyPlugin(String foo) {
-    super(...);
   }
 
 }
@@ -150,35 +148,20 @@ This does not apply to plugins bundled in the same JAR, since all classes will b
 plugins.
 
 As well as defining the dependency in the build system, the plugin class must also define it so that it is ensured to
-never be loaded when its dependencies are not. There are three available helper methods for doing so:
+never be loaded when its dependencies are not. This is done with the `@Requires` annotation.
+
+`@Requires` defines a group ID, plugin name, and minimum required version. This annotation can be used multiple times to define multiple dependencies:
 
 ```java
-addDependency(String groupId, String name, String version);
-addDependency(String groupId, String name, String version);
-addDependency(PluginArtifact artifact);
-``` 
-
-`addDependency(String groupId, String name, String version)`, as it implies, takes a group ID, plugin name, and version
-of the plugin being depended on.
-
-`addDependency(String gradleString)` takes a single string consisting of the group ID, plugin name, and version separated
-by colons (`:`) in the format `{groupId}:{name}:{version}`, eg `edu.wpi.first.shuffleboard.plugin:NetworkTables:1.0.0`.
-
-`addDependency(PluginArtifact artifact)`
+@Requires(group = "com.acme", name = "Custom Plugin", minVersion = "1.2.3")
+@Requires(group = "edu.wpi.first.shuffleboard", "Base", minVersion = "1.0.0")
+public class MyPlugin extends Plugin {
+  ...
+}
+```
 
 Note that versions _must_ follow semantic versioning and do not support wildcards like `+`. The versions are also the
 _minimum_ or _oldest_ version allowed; all versions of the plugin since _at least_ that version are considered to fulfil
 the requirements. For example, depending on version `1.0.0` of a plugin will allow it to be loaded if version `1.0.1` of
 the dependency is loaded, but not version `0.9.9`.
 
-
-
-```java
-public class MyPlugin extends Plugin {
- 
-  public MyPlugin() {
-    super(...);
-  }
-  
-}
-```
