@@ -148,7 +148,7 @@ This does not apply to plugins bundled in the same JAR, since all classes will b
 plugins.
 
 As well as defining the dependency in the build system, the plugin class must also define it so that it is ensured to
-never be loaded when its dependencies are not. This is done with the `@Requires` annotation.
+never be loaded when its dependencies are not. This is done with the [`@Requires`](https://github.com/wpilibsuite/shuffleboard/blob/master/api/src/main/java/edu/wpi/first/shuffleboard/api/plugin/Requires.java) annotation.
 
 `@Requires` defines a group ID, plugin name, and minimum required version. This annotation can be used multiple times to define multiple dependencies:
 
