@@ -7,7 +7,7 @@ will appear, as well as all themes provided by loaded plugins.
 
 ### Default tile size
 
-The default tile size that new tabs should use. Existing tabs are unaffected.
+The default tile size that new tabs should use. Existing tabs are unaffected when this value is changed. The default value is 128 pixels.
 
 # NetworkTables
 
