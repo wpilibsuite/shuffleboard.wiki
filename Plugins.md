@@ -125,14 +125,14 @@ Maven:
 Gradle:
 ```groovy
 dependencies {
-  compile(group: "edu.wpi.first.shuffleboard", name: "api", version: ...)
+  implementation(group: "edu.wpi.first.shuffleboard", name: "api", version: ...)
 }
 ```
 
 Gradle (kotlin)
 ```kotlin
 dependencies {
-    compile(group = "edu.wpi.first.shuffleboard", name = "api", version = ...)
+    implementation(group = "edu.wpi.first.shuffleboard", name = "api", version = ...)
 }
 ```
 
