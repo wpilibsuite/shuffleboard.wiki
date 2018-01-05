@@ -125,7 +125,7 @@ Maven:
 Gradle:
 ```groovy
 dependencies {
-  runtime(group: "edu.wpi.first.shuffleboard", name: "api", version: ...)
+  compile(group: "edu.wpi.first.shuffleboard", name: "api", version: ...)
 }
 ```
 
