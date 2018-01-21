@@ -44,6 +44,13 @@ Themes that want to modify these themes need to add `import` statements for thes
 
 Note that `base.css` internally imports `material.css`, and `light.css` and `dark.css` both import `base.css`, so importing `light.css` will implicitly import both `base.css` and `material.css` as well.
 
+##### Source code for the CSS files distributed with shuffleboard
+
+[material.css](https://github.com/wpilibsuite/shuffleboard/blob/master/api/src/main/resources/edu/wpi/first/shuffleboard/api/material.css)  
+[base.css](https://github.com/wpilibsuite/shuffleboard/blob/master/api/src/main/resources/edu/wpi/first/shuffleboard/api/base.css)  
+[light.css](https://github.com/wpilibsuite/shuffleboard/blob/master/app/src/main/resources/edu/wpi/first/shuffleboard/app/light.css)  
+[dark.css](https://github.com/wpilibsuite/shuffleboard/blob/master/app/src/main/resources/edu/wpi/first/shuffleboard/app/dark.css)  
+
 ### Material design color swatches
 
 The material design CSS uses color swatch variables for almost everything. These variables can be set from custom CSS files, reducing the amount of custom code needed.
