@@ -165,3 +165,7 @@ _minimum_ or _oldest_ version allowed; all versions of the plugin since _at leas
 the requirements. For example, depending on version `1.0.0` of a plugin will allow it to be loaded if version `1.0.1` of
 the dependency is loaded, but not version `0.9.9`.
 
+# Adding custom plugins to shuffleboard
+
+Shuffleboard will automatically load all plugin JARs located in `~/Shuffleboard/plugins` at startup. Plugin JARs not located in this directory can be loaded manually with the "Load plugin" button on the plugin manager window, but plugins loaded in this way will not be remembered between restarts.
+
