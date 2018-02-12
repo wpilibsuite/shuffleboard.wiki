@@ -167,5 +167,5 @@ the dependency is loaded, but not version `0.9.9`.
 
 # Adding custom plugins to shuffleboard
 
-Shuffleboard will automatically load all plugin JARs located in `~/Shuffleboard/plugins` at startup. Plugin JARs not located in this directory can be loaded manually with the "Load plugin" button on the plugin manager window, but plugins loaded in this way will not be remembered between restarts.
+Shuffleboard will automatically load all plugin JARs located in `~/Shuffleboard/plugins` at startup. Plugin JARs not located in this directory can be loaded manually with the "Load plugin" button on the plugin manager window, and will be cached and loaded when shuffleboard starts up in the future. The cache can be cleared with the "Clear cache" button.
 
