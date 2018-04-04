@@ -80,15 +80,13 @@ class Plugin {
 
 
 Subclasses must be _top-level_ (not an inner class), _public_, and have a public _no-argument constructor_ (also known as a _default constructor_)
-in order to be loaded. Note that a constructor can be omitted entirely, and often should be, since most plugin setup code should be in `onLoad`
+in order to be loaded. Note that a constructor can be omitted entirely, and often should be, since most plugin setup code should be in `onLoad`. Plugin classes _must_ also have a `@Description` annotation to tell the plugin loader its name, group, version, and a summary of what the plugin provides.
 
 For example, this is a properly defined subclass:
 
 ```java
-public class MyPlugin extends Plugin {
-
-  public MyPlugin() {
-  }
+@Description(group = "com.example", name = "Good Plugin", version = "1.2.3", summary = "A good plugin")
+public class GoodPlugin extends Plugin {
 
 }
 ```
@@ -96,16 +94,17 @@ public class MyPlugin extends Plugin {
 And this is not:
 
 ```java
-public class MyPlugin extends Plugin {
+@Description(group = "com.example", name = "Bad Plugin", version = "1.2.3", summary = "A bad plugin")
+public class BadPlugin extends Plugin {
 
-  public MyPlugin(String foo) {
+  // Bad! The only constructor takes an argument
+  public BadPlugin(String foo) {
   }
 
 }
 ```
 
 Note: A plugin may have multiple constructors, _as long as there is a public no-argument constructor_.
-
 
 ### Dependencies
 
@@ -153,10 +152,11 @@ never be loaded when its dependencies are not. This is done with the [`@Requires
 `@Requires` defines a group ID, plugin name, and minimum required version. This annotation can be used multiple times to define multiple dependencies:
 
 ```java
-@Requires(group = "com.acme", name = "Custom Plugin", minVersion = "1.2.3")
+@Requires(group = "com.example", name = "Good Plugin", minVersion = "1.2.3")
 @Requires(group = "edu.wpi.first.shuffleboard", "Base", minVersion = "1.0.0")
+@Description(group = "com.example", name = "MyPlugin", version = "1.2.3", summary = "An example plugin")
 public class MyPlugin extends Plugin {
-  ...
+
 }
 ```
 
