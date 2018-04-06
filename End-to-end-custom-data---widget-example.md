@@ -34,11 +34,11 @@ public final class Point2D extends ComplexData<Point2D> {
   }
 
   public Point2D withX(double x) {
-    this.x = x;
+    return new Point2D(x, this.y);
   }
 
   public Point2D withY(double y) {
-    this.y = y;
+    return new Point2D(this.x, y);
   }
 
   // equals, hashcode, toString, etc. omitted for brevity
@@ -94,16 +94,18 @@ public final class Point2DWidget extends SimpleAnnotatedWidget<Point2D> {
 
   @FXML
   private void initialize() {
+    // dataOrDefault is a field in SimpleAnnotatedWidget that's a EasyBind object
+    // containing either the data source's value or the default value for
+    // this widget's data type, if no source is present
+    // In this case, it holds a Point2D object
     xLabel.textProperty().bind(
-      EasyBind.monadic(dataOrDefault)
+      dataOrDefault
         .map(Point2D::getX)
-        .map(Number::toString)
-        .orElse("0.0"));
+        .map(Number::toString));
     yLabel.textProperty().bind(
-      EasyBind.monadic(dataOrDefault)
+      dataOrDefault
         .map(Point2D::getY)
-        .map(Number::toString)
-        .orElse("0.0"));
+        .map(Number::toString));
   }
 
   @Override
@@ -116,7 +118,7 @@ public final class Point2DWidget extends SimpleAnnotatedWidget<Point2D> {
 ```xml
 <!-- com/example/widget/Point2DWidget.fxml -->
 <VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.example.Point2DWidget"
+      fx:controller="com.example.widget.Point2DWidget"
       fx:id="root"
       minWidth="64" minHeight="48"
       spacing="4">
