@@ -27,10 +27,7 @@ public final class Point2D extends ComplexData<Point2D> {
 
   @Override
   public Map<String, Object> asMap() {
-    return Maps.<String, Object>builder()
-      .put("x", x)
-      .put("y", y)
-      .build();
+    return Map.of("x", x, "y", y);
   }
 
   public Point2D withX(double x) {
@@ -138,7 +135,7 @@ public class ExamplePlugin extends Plugin {
   // Gets the data types defined by this plugin
   @Override
   public List<DataType> getDataTypes() {
-    return ImmutableList.of(
+    return List.of(
       Point2DType.Instance
     );
   }
@@ -146,7 +143,7 @@ public class ExamplePlugin extends Plugin {
   // Gets the components defined by this plugin
   @Override
   public List<ComponentType> getComponents() {
-    return ImmutableList.of(
+    return List.of(
       WidgetType.forAnnotatedWidget(Point2DWidget.class)
     );
   }
@@ -154,9 +151,7 @@ public class ExamplePlugin extends Plugin {
   // Gets the default components to use for each data type
   @Override
   public Map<DataType, ComponentType> getDefaultComponents() {
-    return ImmutableMap.<DataType, ComponentType>builder()
-      .put(Point2DType.Instance, WidgetType.forAnnotatedWidget(Point2DWidget.class))
-      .build();
+    return Map.of(Point2DType.Instance, WidgetType.forAnnotatedWidget(Point2DWidget.class));
   }
 
 }
